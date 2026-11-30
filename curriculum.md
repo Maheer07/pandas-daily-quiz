@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 60
-- `last_topic_index`: 48
-- `last_sent_date`: 2026-11-27
-- `last_topic`: Review day (Cycle 3, Roadmap #45-48: boolean masking/np.where, Series basics, DataFrame creation, .loc vs .iloc)
+- `day_number`: 61
+- `last_topic_index`: 49
+- `last_sent_date`: 2026-11-30
+- `last_topic`: Boolean filtering on a DataFrame, harder style (Cycle 3, Roadmap #49, revisits #9)
 
 ## Log
 
@@ -81,6 +81,7 @@ Day 57 — 2026-11-24 — Pandas Series: creation, index, basic ops, harder styl
 Day 58 — 2026-11-25 — Pandas DataFrame creation from dict/list/np.array, harder style (Roadmap #47, revisits #7 — dict-of-lists equal-length `ValueError` vs list-of-lists row-padding with `NaN`, dict-of-Series construction rejecting a duplicate-labeled Series with `ValueError` vs plain Series `+` tolerating one (Day 57 Q1), `pd.DataFrame(ndarray)`'s default copy vs explicit `copy=False` memory-sharing, dict-of-Series alignment onto the sorted label union rather than any input's original order (Day 8 Q2), scalar broadcasting in a dict vs the list equal-length rule; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 59 — 2026-11-26 — Selection with `.loc` vs `.iloc`, harder style (Roadmap #48, revisits #8 — `.loc` row enlargement with `NaN`-fill/dtype upcast vs `.iloc`'s `IndexError` on an out-of-range position, `.iloc` negative-position indexing vs `.loc` treating a negative number as a literal (missing) label raising `KeyError`, combined row+column `.loc` slicing (label-inclusive) vs `.iloc` slicing (position-exclusive) on Day 58 Q4's sorted `table`, chained `df[mask]['col'] = val` silently failing under Copy-on-Write vs the combined `df.loc[mask, 'col'] = val` writing through, `df.loc[label]['col'] = val` recreating that same chained-assignment trap vs the combined `df.loc[label, 'col'] = val`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 60 — 2026-11-27 — Review day (combining Roadmap #45-48: a dict-of-Series `orders` table's sorted-union row order vs `.iloc`/`.loc` row-wide dtype upcasting, `np.where`/`NaN`-comparison plus `Series.sum()`/`.mean()` `skipna` default vs `.to_numpy()`'s `nan`-propagating reversion, `.loc` row-enlargement upcasting every `int64` column via the reindex step itself vs a dict's scalar-broadcast column staying `int64`, a boolean Series mask passed to `.loc` aligning by label-set (reordered works, partial raises `IndexingError`), duplicate-labeled Series `+` tolerance vs `DataFrame`-from-dict-of-Series rejection vs `.iloc[-1]` negative positional indexing feeding `np.where`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 61 — 2026-11-30 — Boolean filtering on a DataFrame, harder style (Roadmap #49, revisits #9 — `&` binding tighter than comparison operators causing a `TypeError` without per-comparison parentheses, `and`/`or` on a Series raising `ValueError` ("ambiguous truth value") vs the real logic change from swapping `&` for `|`, De Morgan's law trap (`~(a & b)` equals `(~a) | (~b)`, not `(~a) & b`), a `NaN` bonus flipping to `True` under `~(bonus > 2)` per Day 60 Q2's `NaN`-comparison-is-`False` rule, and `&` binding tighter than `|` so an unparenthesized `eng & high | sales` silently drifts from the intended `eng & (high | sales)`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
