@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 64
+- `day_number`: 65
 - `last_topic_index`: 52
-- `last_sent_date`: 2026-12-03
-- `last_topic`: Sorting & ranking, harder style (Cycle 3, Roadmap #52, revisits #12)
+- `last_sent_date`: 2026-12-04
+- `last_topic`: Review day (Cycle 3, Roadmap #49-52)
 
 ## Log
 
@@ -85,6 +85,7 @@ Day 61 — 2026-11-30 — Boolean filtering on a DataFrame, harder style (Roadma
 Day 62 — 2026-12-01 — Adding/dropping columns & rows, harder style (Roadmap #50, revisits #10 — `.assign()` returning a new object vs bracket assignment mutating in place and appending, combined `drop(index=..., columns=...)` raising `KeyError` if any requested label on either axis is missing (even if others are found) vs `errors='ignore'` only skipping the missing ones, `insert()` always returning `None` and mutating vs `.loc` row-enlargement upcasting an `int64` column via `NaN`-fill (Day 59's rule), `drop()`/`pop()`/`del` contrasted on mutation-vs-copy and return type (new object / mutate+return `Series` / mutate+return nothing), `drop(inplace=True)` returning `None` vs `insert()` refusing a duplicate column name with `ValueError` while bracket assignment freely overwrites one; verified live against installed pandas 3.1.2 / numpy 2.5.3)
 Day 63 — 2026-12-02 — Handling missing data, harder style (Roadmap #51, revisits #11 — a discarded, non-reassigned `fillna(0)` call leaving the original untouched vs a dict-keyed `fillna` filling each named column with its own value, `dropna(subset=...)`'s default `how='any'` vs an explicit `how='all'` override vs `thresh=` counting non-`NaN`s across every column, `.isna().any(axis=1)` vs `.all(axis=1)` row-wise reduction matching a hand-built `|` mask under `.equals()`, `fillna(method=...)`'s full removal (`TypeError`) vs the standalone `.ffill()`/`.bfill()` replacements, and the verified live surprise that `fillna(inplace=True)` returns the mutated DataFrame itself rather than `None`, breaking the `drop`/`dropna(inplace=True)` → `None` rule Day 62 established; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 64 — 2026-12-03 — Sorting & ranking, harder style (Roadmap #52, revisits #12 — a discarded, non-reassigned `sort_values()` call leaving `staff` untouched vs missing-score rows always sorting to the end regardless of `ascending`'s direction, a list `by=`/`ascending=` pair sorting by `dept` then breaking ties within each group by `score`'s own flag followed by `sort_index()` restoring original row order by label, `rank()`'s default `na_option='keep'` leaving missing entries as `nan` vs `na_option='top'` tying them for the lowest ranks and shifting every real rank up, `rank(method=...)`'s `average`/`min`/`dense`/`first` four-way contrast on a three-way tie, and `sort_values(inplace=True)` returning `None` (the ordinary `drop`/`dropna` rule) rather than `fillna(inplace=True)`'s Day-63 exception, alongside `sort_values(..., ignore_index=True)` discarding original labels for a fresh `RangeIndex`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 65 — 2026-12-04 — Review day (combining Roadmap #49-52: boolean filtering `&`/`|` combined with `isna()`/`dropna()` missing-data checks, `.assign()`-computed totals ranked via `sort_values()` then stripped with `.drop()` without ever touching the original frame, `rank()`'s `na_option='keep'` vs `dropna(subset=...)` vs `na_position='first'` as three different strategies for handling the same missing bonuses, a boolean-filtered copy's independence from the original `staff` under `drop(inplace=True)`, and a closing fillna→filter→sort→drop chain contrasted against an original-table `dropna(inplace=True)`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
