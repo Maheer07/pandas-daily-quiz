@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 66
-- `last_topic_index`: 53
-- `last_sent_date`: 2026-12-07
-- `last_topic`: GroupBy basics, harder style (Cycle 3, Roadmap #53)
+- `day_number`: 67
+- `last_topic_index`: 54
+- `last_sent_date`: 2026-12-08
+- `last_topic`: GroupBy with multiple keys & multiple aggregations, harder style (Cycle 3, Roadmap #54)
 
 ## Log
 
@@ -87,6 +87,7 @@ Day 63 — 2026-12-02 — Handling missing data, harder style (Roadmap #51, revi
 Day 64 — 2026-12-03 — Sorting & ranking, harder style (Roadmap #52, revisits #12 — a discarded, non-reassigned `sort_values()` call leaving `staff` untouched vs missing-score rows always sorting to the end regardless of `ascending`'s direction, a list `by=`/`ascending=` pair sorting by `dept` then breaking ties within each group by `score`'s own flag followed by `sort_index()` restoring original row order by label, `rank()`'s default `na_option='keep'` leaving missing entries as `nan` vs `na_option='top'` tying them for the lowest ranks and shifting every real rank up, `rank(method=...)`'s `average`/`min`/`dense`/`first` four-way contrast on a three-way tie, and `sort_values(inplace=True)` returning `None` (the ordinary `drop`/`dropna` rule) rather than `fillna(inplace=True)`'s Day-63 exception, alongside `sort_values(..., ignore_index=True)` discarding original labels for a fresh `RangeIndex`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 65 — 2026-12-04 — Review day (combining Roadmap #49-52: boolean filtering `&`/`|` combined with `isna()`/`dropna()` missing-data checks, `.assign()`-computed totals ranked via `sort_values()` then stripped with `.drop()` without ever touching the original frame, `rank()`'s `na_option='keep'` vs `dropna(subset=...)` vs `na_position='first'` as three different strategies for handling the same missing bonuses, a boolean-filtered copy's independence from the original `staff` under `drop(inplace=True)`, and a closing fillna→filter→sort→drop chain contrasted against an original-table `dropna(inplace=True)`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 66 — 2026-12-07 — GroupBy basics, harder style (Roadmap #53, revisits #13 — `sum`/`mean`/`count` NaN-skipping on a gap-ridden `score` column contrasted with `.size()`'s unconditional per-group row tally, grouping by a column that itself has missing values and watching `dropna=True`'s default silently drop that row before aggregation (single-key and multi-key, where *either* key being `NaN` is enough), and the recurring whole-frame-vs-narrowed-column `TypeError` plus multi-function `.agg()` and `as_index=False` contrast; verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 67 — 2026-12-08 — GroupBy with multiple keys & multiple aggregations, harder style (Roadmap #54, revisits #14 — mixing a list of functions with a scalar function in the same `.agg()` dict forcing every output column onto one MultiIndex column structure, an all-missing group showing `sum()` defaulting to `0.0` while `mean()`/`max()` stay `NaN`, how `as_index=False` interacts with that same MultiIndex column structure, `sort=False`'s true first-encountered-order semantics versus the alphabetical default, and the dict-style per-column function choice contrasted with a single shared function list cross-applied to every selected column; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
