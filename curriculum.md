@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 67
-- `last_topic_index`: 54
-- `last_sent_date`: 2026-12-08
-- `last_topic`: GroupBy with multiple keys & multiple aggregations, harder style (Cycle 3, Roadmap #54)
+- `day_number`: 68
+- `last_topic_index`: 55
+- `last_sent_date`: 2026-12-09
+- `last_topic`: Merge/join/concat, harder style (Cycle 3, Roadmap #55)
 
 ## Log
 
@@ -88,6 +88,7 @@ Day 64 — 2026-12-03 — Sorting & ranking, harder style (Roadmap #52, revisits
 Day 65 — 2026-12-04 — Review day (combining Roadmap #49-52: boolean filtering `&`/`|` combined with `isna()`/`dropna()` missing-data checks, `.assign()`-computed totals ranked via `sort_values()` then stripped with `.drop()` without ever touching the original frame, `rank()`'s `na_option='keep'` vs `dropna(subset=...)` vs `na_position='first'` as three different strategies for handling the same missing bonuses, a boolean-filtered copy's independence from the original `staff` under `drop(inplace=True)`, and a closing fillna→filter→sort→drop chain contrasted against an original-table `dropna(inplace=True)`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 66 — 2026-12-07 — GroupBy basics, harder style (Roadmap #53, revisits #13 — `sum`/`mean`/`count` NaN-skipping on a gap-ridden `score` column contrasted with `.size()`'s unconditional per-group row tally, grouping by a column that itself has missing values and watching `dropna=True`'s default silently drop that row before aggregation (single-key and multi-key, where *either* key being `NaN` is enough), and the recurring whole-frame-vs-narrowed-column `TypeError` plus multi-function `.agg()` and `as_index=False` contrast; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 67 — 2026-12-08 — GroupBy with multiple keys & multiple aggregations, harder style (Roadmap #54, revisits #14 — mixing a list of functions with a scalar function in the same `.agg()` dict forcing every output column onto one MultiIndex column structure, an all-missing group showing `sum()` defaulting to `0.0` while `mean()`/`max()` stay `NaN`, how `as_index=False` interacts with that same MultiIndex column structure, `sort=False`'s true first-encountered-order semantics versus the alphabetical default, and the dict-style per-column function choice contrasted with a single shared function list cross-applied to every selected column; verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 68 — 2026-12-09 — Merge/join/concat, harder style (Roadmap #55, revisits #15 — `validate='many_to_one'` catching a duplicate-keyed right table with `MergeError` vs a plain merge silently cartesian-expanding each duplicate match, `how='outer'` with `indicator=True` correctly leaving a `NaN`-keyed row and an unmatched right-side row as separate `left_only`/`right_only` entries since missing keys never match each other, `.join()`'s `on=` column-to-index lookup contrasted with its stricter (vs `.merge()`) refusal to silently resolve an overlapping column name without an explicit suffix, `pd.concat()`'s default `axis=0` stacking rows and unioning columns without matching on shared index labels (so a repeated label appears twice) vs `ignore_index=True` fully replacing it with a fresh `RangeIndex`, and `axis=1` concat's label-based (not positional) row alignment under the default `join='outer'` vs the shared-labels-only `join='inner'`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
