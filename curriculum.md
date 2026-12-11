@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 69
+- `day_number`: 70
 - `last_topic_index`: 56
-- `last_sent_date`: 2026-12-10
-- `last_topic`: apply/map/applymap, harder style (Cycle 3, Roadmap #56)
+- `last_sent_date`: 2026-12-11
+- `last_topic`: Review day (Cycle 3, Roadmap #53-56)
 
 ## Log
 
@@ -90,6 +90,7 @@ Day 66 — 2026-12-07 — GroupBy basics, harder style (Roadmap #53, revisits #1
 Day 67 — 2026-12-08 — GroupBy with multiple keys & multiple aggregations, harder style (Roadmap #54, revisits #14 — mixing a list of functions with a scalar function in the same `.agg()` dict forcing every output column onto one MultiIndex column structure, an all-missing group showing `sum()` defaulting to `0.0` while `mean()`/`max()` stay `NaN`, how `as_index=False` interacts with that same MultiIndex column structure, `sort=False`'s true first-encountered-order semantics versus the alphabetical default, and the dict-style per-column function choice contrasted with a single shared function list cross-applied to every selected column; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 68 — 2026-12-09 — Merge/join/concat, harder style (Roadmap #55, revisits #15 — `validate='many_to_one'` catching a duplicate-keyed right table with `MergeError` vs a plain merge silently cartesian-expanding each duplicate match, `how='outer'` with `indicator=True` correctly leaving a `NaN`-keyed row and an unmatched right-side row as separate `left_only`/`right_only` entries since missing keys never match each other, `.join()`'s `on=` column-to-index lookup contrasted with its stricter (vs `.merge()`) refusal to silently resolve an overlapping column name without an explicit suffix, `pd.concat()`'s default `axis=0` stacking rows and unioning columns without matching on shared index labels (so a repeated label appears twice) vs `ignore_index=True` fully replacing it with a fresh `RangeIndex`, and `axis=1` concat's label-based (not positional) row alignment under the default `join='outer'` vs the shared-labels-only `join='inner'`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 69 — 2026-12-10 — apply/map/applymap, harder style (Roadmap #56, revisits #16 — `DataFrame.applymap()` fully removed in current pandas (raises `AttributeError`, not just deprecated) vs its elementwise replacement `DataFrame.map()`, `Series.map()`'s dict lookup leaving an unmapped key as `NaN` vs `Series.apply()`'s lambda-coded `.get(d, 0)` fallback, the same function applied via `.apply(axis=0)` (whole columns) vs `axis=1` (whole rows, where an all-missing row's range correctly lands on `NaN`, not `0.0`), a tuple-returning row-wise `.apply()` collapsing into one `object`-dtype column (`ValueError` on a 2-column assignment) vs a `pd.Series`-returning version expanding cleanly into a real multi-column result, and `groupby().apply()` passing a whole group `DataFrame` (letting `.loc`/`idxmax()` work) vs the same function misapplied via plain `Series.apply()` onto bare strings (`AttributeError`); verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 70 — 2026-12-11 — Review day (combining Roadmap #53-56: a duplicate-keyed merge inflating a post-merge `groupby().sum()` vs `validate='many_to_one'` catching it ahead of time, a multi-key `groupby().mean()`'s tuple-indexed result wrongly `.map()`-ed through the original column's own values (all `NaN`) vs correctly mapped through a matching tuple-built `Series`, an outer-merge `indicator` category missing from a hand-built `status_map` dict resolving to `NaN` rather than crashing or guessing, a two-key `groupby().apply()` fallback for an all-missing-score group avoiding `idxmax()`'s `ValueError` on empty data, and closing with `Series.rename(dict)` (relabels the index, unmapped labels untouched) contrasted against `Series.map(dict)` (transforms the values, unmapped values become `NaN`) on the same merge-derived summary; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
