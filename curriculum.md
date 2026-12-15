@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 71
-- `last_topic_index`: 57
-- `last_sent_date`: 2026-12-14
-- `last_topic`: String methods via `.str` accessor, harder style (Cycle 3, Roadmap #57)
+- `day_number`: 72
+- `last_topic_index`: 58
+- `last_sent_date`: 2026-12-15
+- `last_topic`: Datetime handling, harder style (Cycle 3, Roadmap #58)
 
 ## Log
 
@@ -92,6 +92,7 @@ Day 68 — 2026-12-09 — Merge/join/concat, harder style (Roadmap #55, revisits
 Day 69 — 2026-12-10 — apply/map/applymap, harder style (Roadmap #56, revisits #16 — `DataFrame.applymap()` fully removed in current pandas (raises `AttributeError`, not just deprecated) vs its elementwise replacement `DataFrame.map()`, `Series.map()`'s dict lookup leaving an unmapped key as `NaN` vs `Series.apply()`'s lambda-coded `.get(d, 0)` fallback, the same function applied via `.apply(axis=0)` (whole columns) vs `axis=1` (whole rows, where an all-missing row's range correctly lands on `NaN`, not `0.0`), a tuple-returning row-wise `.apply()` collapsing into one `object`-dtype column (`ValueError` on a 2-column assignment) vs a `pd.Series`-returning version expanding cleanly into a real multi-column result, and `groupby().apply()` passing a whole group `DataFrame` (letting `.loc`/`idxmax()` work) vs the same function misapplied via plain `Series.apply()` onto bare strings (`AttributeError`); verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 70 — 2026-12-11 — Review day (combining Roadmap #53-56: a duplicate-keyed merge inflating a post-merge `groupby().sum()` vs `validate='many_to_one'` catching it ahead of time, a multi-key `groupby().mean()`'s tuple-indexed result wrongly `.map()`-ed through the original column's own values (all `NaN`) vs correctly mapped through a matching tuple-built `Series`, an outer-merge `indicator` category missing from a hand-built `status_map` dict resolving to `NaN` rather than crashing or guessing, a two-key `groupby().apply()` fallback for an all-missing-score group avoiding `idxmax()`'s `ValueError` on empty data, and closing with `Series.rename(dict)` (relabels the index, unmapped labels untouched) contrasted against `Series.map(dict)` (transforms the values, unmapped values become `NaN`) on the same merge-derived summary; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 71 — 2026-12-14 — String methods via `.str` accessor, harder style (Roadmap #57, revisits #17 — pandas's modern default `'str'` dtype making `.str.contains()` resolve a missing value to `False` rather than the legacy `object`-dtype `NaN`-propagation-plus-`ValueError` pattern, `.str.upper()`'s automatic missing-value skip vs `.map(str.upper)` calling the raw method on the underlying float and raising `TypeError` (not Day 69's `AttributeError`), `.str.extract()` producing an all-`NaN` row (not a partial match, not a dropped row, not an error) when a regex fails to match, `.str.cat()`'s default `NaN`-propagation when either side is missing vs `na_rep` substituting a placeholder for only the missing side, and `.str.replace()`'s `regex=True` default turning a bare `.` into "match any character" vs `regex=False`'s literal match; verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 72 — 2026-12-15 — Datetime handling, harder style (Roadmap #58, revisits #18 — `pd.to_datetime()`'s `errors='raise'` default raising `ValueError` on a genuinely malformed date string (vs `None` becoming `NaT` with no error regardless), `errors='coerce'` fixing only the truly bad value; `.dt.year`/`.dt.day_name()` upcasting to `float64`/`NaN` or the modern `'str'` dtype rather than erroring or keeping an int/object dtype on `NaT` rows; `.groupby(...year)` only emitting labels present in the data vs `.resample('YE')` manufacturing a full calendar grid with `NaN` for empty periods; `Timestamp` subtraction propagating `NaT` into a `Timedelta` Series (not raising) with `.dt.days` upcasting the same way as `.dt.year`; and `groupby().mean()` on a datetime column skipping `NaT` plus a plain date-shaped string auto-parsing against a datetime column where `NaT` rows simply compare `False`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
