@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 73
-- `last_topic_index`: 59
-- `last_sent_date`: 2026-12-16
-- `last_topic`: Pivot tables & pd.crosstab, harder style (Cycle 3, Roadmap #59)
+- `day_number`: 74
+- `last_topic_index`: 60
+- `last_sent_date`: 2026-12-17
+- `last_topic`: Reshaping (melt/pivot/stack/unstack), harder style (Cycle 3, Roadmap #60)
 
 ## Log
 
@@ -94,6 +94,7 @@ Day 70 — 2026-12-11 — Review day (combining Roadmap #53-56: a duplicate-keye
 Day 71 — 2026-12-14 — String methods via `.str` accessor, harder style (Roadmap #57, revisits #17 — pandas's modern default `'str'` dtype making `.str.contains()` resolve a missing value to `False` rather than the legacy `object`-dtype `NaN`-propagation-plus-`ValueError` pattern, `.str.upper()`'s automatic missing-value skip vs `.map(str.upper)` calling the raw method on the underlying float and raising `TypeError` (not Day 69's `AttributeError`), `.str.extract()` producing an all-`NaN` row (not a partial match, not a dropped row, not an error) when a regex fails to match, `.str.cat()`'s default `NaN`-propagation when either side is missing vs `na_rep` substituting a placeholder for only the missing side, and `.str.replace()`'s `regex=True` default turning a bare `.` into "match any character" vs `regex=False`'s literal match; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 72 — 2026-12-15 — Datetime handling, harder style (Roadmap #58, revisits #18 — `pd.to_datetime()`'s `errors='raise'` default raising `ValueError` on a genuinely malformed date string (vs `None` becoming `NaT` with no error regardless), `errors='coerce'` fixing only the truly bad value; `.dt.year`/`.dt.day_name()` upcasting to `float64`/`NaN` or the modern `'str'` dtype rather than erroring or keeping an int/object dtype on `NaT` rows; `.groupby(...year)` only emitting labels present in the data vs `.resample('YE')` manufacturing a full calendar grid with `NaN` for empty periods; `Timestamp` subtraction propagating `NaT` into a `Timedelta` Series (not raising) with `.dt.days` upcasting the same way as `.dt.year`; and `groupby().mean()` on a datetime column skipping `NaT` plus a plain date-shaped string auto-parsing against a datetime column where `NaT` rows simply compare `False`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 73 — 2026-12-16 — Pivot tables & pd.crosstab, harder style (Roadmap #59, revisits #19 — `pivot_table`'s default `dropna=True` dropping a resulting column that is entirely `NaN` (vs `aggfunc='mean'` separately skipping `NaN` input values); `crosstab` plain counts vs `normalize='index'` rescaling each row to sum to 1 (not the grand total); `fill_value` only patching cells with zero contributing rows, not cells whose value happened to come from skipped `NaN`s; a list of aggfuncs producing MultiIndex columns where `count` tallies non-null values, not group size; and `margins=True`/`margins_name=` only totaling rows already present in the table, never resurrecting a row dropped earlier for a missing `NaN` group key; verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 74 — 2026-12-17 — Reshaping: melt/pivot/stack/unstack, harder style (Roadmap #60, revisits #20 — `.melt()` always resetting to a fresh `RangeIndex` and stacking each `value_var` as one full block rather than interleaving or dropping `NaN` rows; plain `.pivot()` raising `ValueError` on a duplicate `(index, columns)` combination since it has no `aggfunc` to fall back on, contrasted with `pivot_table`'s automatic aggregation; `.unstack()` having no `pivot_table`-style `dropna=True` column-pruning, keeping an all-`NaN` column and sorting the unstacked level's values; omitting `.melt()`'s `value_vars` silently upcasting a mixed string/float `value` column to `object` rather than coercing or stringifying; and `.stack()`'s default last-level target leaving a `mean`/`count` MultiIndex-column pivot's dtypes untouched vs explicitly stacking the outer `level=0` forcing an `int64`→`float64` upcast when `count` merges into the same column as `mean`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
