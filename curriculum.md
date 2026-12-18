@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 74
+- `day_number`: 75
 - `last_topic_index`: 60
-- `last_sent_date`: 2026-12-17
-- `last_topic`: Reshaping (melt/pivot/stack/unstack), harder style (Cycle 3, Roadmap #60)
+- `last_sent_date`: 2026-12-18
+- `last_topic`: Review day (Cycle 3, Roadmap #57-60: .str accessor, datetime handling, pivot_table/crosstab, melt/pivot/stack/unstack)
 
 ## Log
 
@@ -95,6 +95,7 @@ Day 71 — 2026-12-14 — String methods via `.str` accessor, harder style (Road
 Day 72 — 2026-12-15 — Datetime handling, harder style (Roadmap #58, revisits #18 — `pd.to_datetime()`'s `errors='raise'` default raising `ValueError` on a genuinely malformed date string (vs `None` becoming `NaT` with no error regardless), `errors='coerce'` fixing only the truly bad value; `.dt.year`/`.dt.day_name()` upcasting to `float64`/`NaN` or the modern `'str'` dtype rather than erroring or keeping an int/object dtype on `NaT` rows; `.groupby(...year)` only emitting labels present in the data vs `.resample('YE')` manufacturing a full calendar grid with `NaN` for empty periods; `Timestamp` subtraction propagating `NaT` into a `Timedelta` Series (not raising) with `.dt.days` upcasting the same way as `.dt.year`; and `groupby().mean()` on a datetime column skipping `NaT` plus a plain date-shaped string auto-parsing against a datetime column where `NaT` rows simply compare `False`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 73 — 2026-12-16 — Pivot tables & pd.crosstab, harder style (Roadmap #59, revisits #19 — `pivot_table`'s default `dropna=True` dropping a resulting column that is entirely `NaN` (vs `aggfunc='mean'` separately skipping `NaN` input values); `crosstab` plain counts vs `normalize='index'` rescaling each row to sum to 1 (not the grand total); `fill_value` only patching cells with zero contributing rows, not cells whose value happened to come from skipped `NaN`s; a list of aggfuncs producing MultiIndex columns where `count` tallies non-null values, not group size; and `margins=True`/`margins_name=` only totaling rows already present in the table, never resurrecting a row dropped earlier for a missing `NaN` group key; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 74 — 2026-12-17 — Reshaping: melt/pivot/stack/unstack, harder style (Roadmap #60, revisits #20 — `.melt()` always resetting to a fresh `RangeIndex` and stacking each `value_var` as one full block rather than interleaving or dropping `NaN` rows; plain `.pivot()` raising `ValueError` on a duplicate `(index, columns)` combination since it has no `aggfunc` to fall back on, contrasted with `pivot_table`'s automatic aggregation; `.unstack()` having no `pivot_table`-style `dropna=True` column-pruning, keeping an all-`NaN` column and sorting the unstacked level's values; omitting `.melt()`'s `value_vars` silently upcasting a mixed string/float `value` column to `object` rather than coercing or stringifying; and `.stack()`'s default last-level target leaving a `mean`/`count` MultiIndex-column pivot's dtypes untouched vs explicitly stacking the outer `level=0` forcing an `int64`→`float64` upcast when `count` merges into the same column as `mean`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 75 — 2026-12-18 — Review day (combining Roadmap #57-60: a tag's failed `.str.extract()` regex match vs a malformed date's `pd.to_datetime(errors='coerce')` failure flagging different staffers despite both producing a missing marker; a `.dt.year`-derived `hire_year` feeding `pivot_table`'s missing-group-key row drop plus its all-`NaN`-column `dropna=True` rule; the same `hire_year` crosstab contrasting `normalize='columns'` against Day 73's `normalize='index'`; a mixed float/string `.melt()` column's `object` upcast meeting `.str.upper()`'s silent per-element skip of non-string values; and `margins=True` combined with `normalize='columns'` rescaling the `All` total itself rather than leaving it a raw headcount; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
