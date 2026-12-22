@@ -12,10 +12,10 @@ This file is the source of truth for "where we are" in the course. The daily age
 
 ## Progress
 
-- `day_number`: 76
-- `last_topic_index`: 61
-- `last_sent_date`: 2026-12-21
-- `last_topic`: MultiIndex basics, harder style (Cycle 3, Roadmap #61, revisits #21)
+- `day_number`: 77
+- `last_topic_index`: 62
+- `last_sent_date`: 2026-12-22
+- `last_topic`: Window functions, harder style (Cycle 3, Roadmap #62, revisits #22)
 
 ## Log
 
@@ -97,6 +97,7 @@ Day 73 — 2026-12-16 — Pivot tables & pd.crosstab, harder style (Roadmap #59,
 Day 74 — 2026-12-17 — Reshaping: melt/pivot/stack/unstack, harder style (Roadmap #60, revisits #20 — `.melt()` always resetting to a fresh `RangeIndex` and stacking each `value_var` as one full block rather than interleaving or dropping `NaN` rows; plain `.pivot()` raising `ValueError` on a duplicate `(index, columns)` combination since it has no `aggfunc` to fall back on, contrasted with `pivot_table`'s automatic aggregation; `.unstack()` having no `pivot_table`-style `dropna=True` column-pruning, keeping an all-`NaN` column and sorting the unstacked level's values; omitting `.melt()`'s `value_vars` silently upcasting a mixed string/float `value` column to `object` rather than coercing or stringifying; and `.stack()`'s default last-level target leaving a `mean`/`count` MultiIndex-column pivot's dtypes untouched vs explicitly stacking the outer `level=0` forcing an `int64`→`float64` upcast when `count` merges into the same column as `mean`; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 75 — 2026-12-18 — Review day (combining Roadmap #57-60: a tag's failed `.str.extract()` regex match vs a malformed date's `pd.to_datetime(errors='coerce')` failure flagging different staffers despite both producing a missing marker; a `.dt.year`-derived `hire_year` feeding `pivot_table`'s missing-group-key row drop plus its all-`NaN`-column `dropna=True` rule; the same `hire_year` crosstab contrasting `normalize='columns'` against Day 73's `normalize='index'`; a mixed float/string `.melt()` column's `object` upcast meeting `.str.upper()`'s silent per-element skip of non-string values; and `margins=True` combined with `normalize='columns'` rescaling the `All` total itself rather than leaving it a raw headcount; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 Day 76 — 2026-12-21 — MultiIndex basics, harder style (Roadmap #61, revisits #21 — an unsorted `dept`/`region` `MultiIndex` raising `UnsortedIndexError` on a tuple range-slice vs working after `sort_index()`; `.xs(level=..., drop_level=False)` keeping a fixed level visible vs the default `True` collapsing it, on the same `groupby(['dept','region'])` mean from Day 26; a dict-of-lists `.agg()` call's 2-level column `MultiIndex` (Day 67's structure, now on columns) where a full tuple key selects correctly but the partial outer-level-only `g2['mean']` raises `KeyError`; `pd.concat(..., keys=[...])` leaving its new outer level unnamed (`None`) even though its values mirror the existing `dept` column; and that same unnamed level being matched by `get_level_values(0)`/position but not by `get_level_values('dept')`/name, contrasted with plain `combined['eng']` column-indexing failing outright; verified live against installed pandas 3.0.5 / numpy 2.5.3)
+Day 77 — 2026-12-22 — Window functions, harder style (Roadmap #62, revisits #22 — `.rolling(window=2)`'s default `min_periods` counting *non-null values* rather than raw rows, so a window straddling a `NaN` stays `NaN` even with two rows present; `min_periods=1` then skipping an in-window `NaN` the same way `Series.mean()` does, rather than only rescuing the series' leading edge; `groupby('dept')['score'].diff()` as a transform preserving `staff`'s original row order, with the missing-group-key drop rule (Days 73-76) correctly *not* firing since `dept` itself has no `NaN`s (unlike `region`); plain `.diff()` leaking a value across a `pd.concat(keys=[...])`'d `MultiIndex` boundary (Day 76 Q4's `combined` table) vs `groupby(level=0).diff()` correctly resetting at each group; and `.shift()` following raw row position rather than a `hire_date` column's meaning, only becoming chronologically correct after `sort_values('hd')`, with `NaT` sorting last by default; verified live against installed pandas 3.0.5 / numpy 2.5.3)
 
 ## Roadmap — Cycle 1 (fundamentals, one topic builds on the last)
 
